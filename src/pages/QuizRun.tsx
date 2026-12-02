@@ -214,10 +214,6 @@ function Runner({ session }: { session: Session }) {
     update((s) => ({ ...s, grades: { ...s.grades, [uid]: value } }));
   }
   function finish() {
-    const unfilled = session.ids.filter(
-      (id) => !session.grades[id] && !answered(session.responses[id]),
-    ).length;
-    if (unfilled && !window.confirm(`باقي ${unfilled} سؤال بدون إجابة. هل تريد إنهاء الكويز؟`)) return;
     set((s) => finishSession(s));
     navigate('/quiz/result', { replace: true });
   }

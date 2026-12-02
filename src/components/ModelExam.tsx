@@ -6,12 +6,11 @@ import { useBank, useNumber } from '../store/context';
 
 const minutes = 40;
 export function ModelExam() {
-  const { state, set } = useBank();
+  const { set } = useBank();
   const navigate = useNavigate();
   const number = useNumber();
   const total = modelExamShape.reduce((sum, [, n]) => sum + n, 0);
   function start() {
-    if (state.session && !window.confirm('هل تبدأ كويز جديد بدل الجلسة الجارية؟')) return;
     const paper = modelExam(items);
     set((s) => ({
       ...s,

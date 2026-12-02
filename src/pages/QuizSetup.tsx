@@ -145,7 +145,6 @@ function Setup({
     });
   }
   function start() {
-    if (state.session && !window.confirm('هل تبدأ كويز جديد بدل الجلسة الجارية؟')) return;
     const selected = opts.shuffle ? shuffle(preview) : preview;
     if (!selected.length) return;
     set((s) => ({ ...s, session: createSession(selected, opts), quiz: opts }));

@@ -14,11 +14,10 @@ import { conceptsToReview } from '../engine/notes';
 import { dueItems, weakness } from '../engine/spaced';
 
 function usePractice() {
-  const { state, set } = useBank();
+  const { set } = useBank();
   const navigate = useNavigate();
   return (selected: BankItem[]) => {
     if (!selected.length) return;
-    if (state.session && !window.confirm('هل تبدأ كويز جديد بدل الجلسة الجارية؟')) return;
     set((s) => ({
       ...s,
       session: createSession(selected, defaults(s, [...new Set(selected.map((q) => q.lessonId))])),
