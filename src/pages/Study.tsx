@@ -226,12 +226,19 @@ export function LessonStudy({ lesson }: { lesson: (typeof lessons)[number] }) {
           </div>
         )}
         <div className="chips">
-          <span className="chip">
-            ص <bdi dir="ltr">{lesson.pages}</bdi> · <bdi>{lesson.items.length}</bdi> سؤال
-          </span>
         </div>
       </div>
       <div className="card study-controls no-print">
+        <div className="chip-row type-tabs" role="group" aria-label="نوع السؤال">
+          <button type="button" aria-pressed={filter === ''} onClick={() => setFilter('')}>
+            الكل <bdi>{lesson.items.length}</bdi>
+          </button>
+          {types.filter((t) => lesson.counts[t]).map((t) => (
+            <button key={t} type="button" aria-pressed={filter === t} onClick={() => setFilter(t)}>
+              {kind[t]} <bdi>{lesson.counts[t]}</bdi>
+            </button>
+          ))}
+        </div>
         <div className="study-main">
           <Link className="button primary" to={'/quiz?lesson=' + lesson.id + (filter ? '&type=' + filter : '')}>
             اختبرني على هذا الدرس

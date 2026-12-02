@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { LessonName } from '../components/LessonName';
 import { Link, useSearchParams } from 'react-router-dom';
-import { byId, byLesson, groups, items, lessons, topicLessons, searchIndex } from '../bank';
+import { byId, byLesson, items, lessons, searchIndex } from '../bank';
+import { kind } from '../i18n';
+import { types } from '../types';
 import { BankTopBar } from '../components/BankChrome';
 import { Distribution } from '../components/Distribution';
 import { Icon } from '../components/Icon';
@@ -9,7 +10,6 @@ import { studyLink, Text } from '../components/Question';
 import { searchKey } from '../engine/normalize';
 
 import { useBank, useNumber } from '../store/context';
-import { emptyEntry } from '../store/progress';
 import { ConceptSearchResults } from './Notes';
 
 function BankHero() {
@@ -64,52 +64,43 @@ function ContinueCard() {
 }
 
 function LessonList() {
-  const { state, set } = useBank();
+  const { state } = useBank();
   const number = useNumber();
-  const [expanded, setExpanded] = useState<string[]>([]);
-  return <section className="card catalog" aria-labelledby="catalog-heading">
-    <h2 id="catalog-heading" className="catalog-heading"><span className="tile-icon"><Icon name="book"/></span>الدروس</h2>
-    <div className="group-list">{groups.map((group, i) => {
-      const members = lessons.filter(l => l.group === group.id);
-      const questions = members.flatMap(l => l.items);
-      const done = questions.filter(q => state.items[q.uid]?.seen).length;
-      const percent = Math.round(100 * done / questions.length);
-      const quiz = '/quiz?group=' + group.id;
-      const open = expanded.includes(group.id);
-      function reset() {
-        if (!window.confirm('تصفير تقدم المذاكرة في هذه المجموعة؟')) return;
-        set(s => {
-          const entries = { ...s.items };
-          for (const q of questions) if (entries[q.uid]) entries[q.uid] = { ...emptyEntry, star: entries[q.uid].star };
-          return { ...s, items: entries, last: questions.some(q => q.uid === s.last?.uid) ? undefined : s.last };
-        });
-      }
-      return <article className="group-card" key={group.id}>
-        <div className="group-line">
-          <button className="group-title" aria-expanded={open} aria-controls={'members-'+group.id}
-            onClick={() => setExpanded(open ? expanded.filter(id=>id!==group.id) : [...expanded,group.id])}>
-            <span className="lesson-index">{number(i+1)}</span>
-            <span className="group-text"><strong>{group.titleAr}</strong><small dir="ltr">{group.title}</small></span>
-          </button>
-          <span className="group-stat"><Icon name="pages"/>{number(members.length)} دروس</span>
-          <span className="group-stat"><Icon name="quiz"/>{number(questions.length)} سؤالًا</span>
-          <div className="group-meter"><small>{number(percent)}٪</small><progress aria-label={'تقدم ' + group.titleAr} max={100} value={percent}/></div>
-          <div className="group-actions">
-            <Link className="button mint-action" to={'/study/'+members[0].id}><Icon name="book"/>مذاكرة</Link>
-            <Link className="button" to={quiz}><Icon name="quiz"/>كويز</Link>
-            <details className="row-menu"><summary className="icon-button" aria-label={'خيارات ' + group.titleAr}><Icon name="more"/></summary>
-              <div><Link to={quiz}>اختيار للكويز</Link><button onClick={reset}>تصفير التقدم</button></div>
-            </details>
-          </div>
-        </div>
-        <ul id={'members-'+group.id} className="mini-lessons" hidden={!open}>{members.map(l =>
-          <li key={l.id}><Link className="mini-title" to={'/study/'+l.id}>{l.titleAr}</Link>
-          <small>ص <bdi>{l.pages}</bdi> · {number(l.items.length)} سؤال</small>
-          <Link className="button" to={'/study/'+l.id}>مذاكرة</Link><Link className="button" to={'/quiz?lesson='+l.id}>كويز</Link></li>
-        )}</ul>
-      </article>;
-    })}</div>
-  </section>;
+  const seen = (uid: string) => {
+    const entry = state.items[uid];
+    return !!(entry?.seen || entry?.ok || entry?.bad);
+  };
+  return (
+    <section className="card catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" className="catalog-heading"><span className="tile-icon"><Icon name="book"/></span>الدروس</h2>
+      <div className="topic-list">
+        {lessons.map((lesson) => {
+          const done = lesson.items.filter((item) => seen(item.uid)).length;
+          return (
+            <article className="topic-card" key={lesson.id}>
+              <div className="topic-main">
+                <span className="lesson-index"><bdi>{number(lesson.index)}</bdi></span>
+                <span className="topic-text">
+                  <strong><LessonName of={lesson} /></strong>
+                  <small lang="ar">{lesson.descAr}</small>
+                  <span className="chips">
+                    {types.filter((t) => lesson.counts[t]).map((t) => (
+                      <span className="chip" key={t}>{kind[t]} <bdi>{number(lesson.counts[t] ?? 0)}</bdi></span>
+                    ))}
+                  </span>
+                </span>
+              </div>
+              <div className="topic-actions">
+                <Link className="button primary" to={'/study/' + lesson.id}><Icon name="book"/>مذاكرة</Link>
+                <Link className="button" to={'/quiz?lesson=' + lesson.id}><Icon name="quiz"/>كويز</Link>
+                {done > 0 && <bdi className="chip">{number(Math.round((done / lesson.items.length) * 100))}٪</bdi>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 function SearchResults({ term }: { term: string }) {
@@ -158,9 +149,6 @@ export function Catalog({ home = false }: { home?: boolean }) {
           {home ? <BankHero/> : <div className="page-head"><h1>مذاكرة</h1></div>}
           <ContinueCard/>
           <LessonList/>
-          {!home && <details className="card"><summary>مذاكرة حسب الموضوع</summary>
-            <ul className="mini-lessons">{topicLessons.map(l => <li key={l.id}><Link to={'/study/'+l.id}>{l.titleAr}</Link><Link className="button" to={'/quiz?lesson='+l.id}>كويز</Link></li>)}</ul>
-          </details>}
         </>
       )}
     </>

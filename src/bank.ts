@@ -77,8 +77,8 @@ export const topicLessons = topics
   .filter((lesson) => lesson.items.length > 0)
   .map((lesson, i) => ({ ...lesson, index: i + 1 }));
 
-export const lessons = printedLessons;
-export const items = printedItems;
+export const lessons = topicLessons;
+export const items = topicLessons.flatMap((lesson) => lesson.items);
 export const byId = new Map(items.map((item) => [item.uid, item]));
 export const byLesson = new Map([...topicLessons, ...lessons].map((lesson) => [lesson.id, lesson]));
 export const groups = printedGroups;

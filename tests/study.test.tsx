@@ -25,11 +25,11 @@ it('shows the validated totals on home', () => {
   // The UI shows Arabic-Indic digits by default (as in the design mockup), so normalise before comparing.
   const western = (text?: string | null) =>
     (text ?? '').replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-  expect(western(container.querySelector('[data-total=lessons]')?.textContent)).toBe(String(index.lessons.length));
+  expect(western(container.querySelector('[data-total=lessons]')?.textContent)).toBe(String(lessons.length));
   expect(western(container.querySelector('[data-total=items]')?.textContent)).toBe('472');
 });
-it('renders every printed lesson in JSON order, with original references and flags', () => {
-  expect(lessons.map((l) => l.id)).toEqual(index.lessons.map((l) => l.id));
+it('groups every printed question into one topic lesson, keeping printed order, references and flags', () => {
+  expect(printedLessons.map((l) => l.id)).toEqual(index.lessons.map((l) => l.id));
   const rawByUid = new Map<string, Item>();
   for (const printed of index.lessons) {
     for (const item of raw['../data/' + printed.file].items) rawByUid.set(printed.id + ':' + item.n, item);
@@ -49,7 +49,7 @@ it('renders every printed lesson in JSON order, with original references and fla
         card.querySelector('[data-number]')?.getAttribute('data-number'),
         card.querySelector('[data-page]')?.getAttribute('data-page'),
       ]),
-    ).toEqual(raw['../data/' + lesson.file].items.map((item) => [item.n, String(item.p)]));
+    ).toEqual(lesson.items.map((item) => [item.n, String(item.p)]));
     lesson.items.forEach((item, i) => {
       const source = rawByUid.get(item.uid);
       expect(source).toBeDefined();
