@@ -1,6 +1,7 @@
 import { byId } from '../bank';
 import type { BankItem, QuizOptions, Session, Result, Response } from '../types';
 import { shuffle } from './select';
+import { nextBox } from './spaced';
 import { grade, graded } from './grade';
 import { mark, type State } from '../store/progress';
 
@@ -82,6 +83,7 @@ export function finishSession(state: State, now = Date.now()): State {
       last: now,
       ok: (previous?.ok ?? 0) + Number(scored.correct),
       bad: (previous?.bad ?? 0) + Number(!scored.correct),
+      box: nextBox(previous, scored.correct),
     });
   }
   return { ...next, result, session: undefined, history: [result, ...state.history].slice(0, 30) };
@@ -103,6 +105,7 @@ export function selfGradeResult(state: State, uid: string, value: 0 | 0.5 | 1): 
     ...mark(state, uid, {
       ok: Math.max(0, (previous?.ok ?? 0) - Number(priorGrade?.correct === true)) + Number(value === 1),
       bad: Math.max(0, (previous?.bad ?? 0) - Number(priorGrade?.correct === false)) + Number(value < 1),
+      ...(value < 1 ? { box: 0 } : {}),
     }),
     result: next,
     history: state.history.map((entry) => (entry.date === result.date ? next : entry)),

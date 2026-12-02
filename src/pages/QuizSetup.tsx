@@ -1,7 +1,8 @@
 import { LessonName } from '../components/LessonName';
+import { ModelExam } from '../components/ModelExam';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { byConcept, byLesson, conceptItems, items, lessons, groups } from '../bank';
+import { byConcept, byLesson, conceptItems, items, lessons } from '../bank';
 import { buildQuiz, lessonRange, shuffle } from '../engine/select';
 import { createSession, defaults } from '../engine/session';
 import { entityName, kind } from '../i18n';
@@ -156,6 +157,7 @@ function Setup({
       <div className="page-head">
         <h1>كويز</h1>
       </div>
+      <ModelExam />
 
       <section className="block">
         <h2>الدروس</h2>
@@ -202,13 +204,13 @@ function Setup({
               </button>
               <button
                 type="button"
-                onClick={() => preset(lessons.filter(l => l.group === 'E').map(l => l.id))}
+                onClick={() => preset(ids.filter((id) => id === 'vital' || id === 'hospital'))}
               >
                 الإحصاءات الحيوية
               </button>
               <button
                 type="button"
-                onClick={() => preset(lessons.filter(l => l.group === 'F').map(l => l.id))}
+                onClick={() => preset(['exams'])}
               >
                 الامتحانات السابقة
               </button>
@@ -217,12 +219,7 @@ function Setup({
               </button>
             </div>
             <div className="topic-checks">
-              {groups.map(group => {
-                const members = lessons.filter(l => l.group === group.id);
-                return <div className="pick-line" key={group.id}>
-                <input type="checkbox" aria-label={'تحديد '+group.titleAr} checked={members.every(l=>opts.lessons.includes(l.id))} onChange={e=>toggleGroup(members,e.target.checked)}/>
-                <details className="pick-group"><summary>{group.titleAr} <small>{number(members.reduce((n,l)=>n+l.items.length,0))} سؤال</small></summary>
-                {members.map((l) => (
+              {lessons.map((l) => (
                 <label className="choice" key={l.id}>
                   <input
                     type="checkbox"
@@ -234,8 +231,7 @@ function Setup({
                   </span>
                   <bdi className="chip">{number(l.items.length)}</bdi>
                 </label>
-              ))}</details></div>;
-              })}
+              ))}
             </div>
           </>
         )}

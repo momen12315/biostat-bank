@@ -11,6 +11,7 @@ import { useBank } from '../store/context';
 import { letters, types, type BankItem, type Language, type Result } from '../types';
 import { ConceptsForMistakes } from './Notes';
 import { conceptsToReview } from '../engine/notes';
+import { dueItems, weakness } from '../engine/spaced';
 
 function usePractice() {
   const { state, set } = useBank();
@@ -27,10 +28,13 @@ function usePractice() {
 }
 export function Review() {
   const { state, set } = useBank();
-  const [tab, setTab] = useState<'bad' | 'star' | 'history'>('bad');
-  const selected = items.filter((q) =>
-    tab === 'bad' ? state.items[q.uid]?.bad : tab === 'star' && state.items[q.uid]?.star,
-  );
+  const [tab, setTab] = useState<'today' | 'bad' | 'star' | 'weak' | 'history'>('today');
+  const due = dueItems(items, state.items);
+  const selected =
+    tab === 'today'
+      ? due
+      : items.filter((q) => (tab === 'bad' ? state.items[q.uid]?.bad : tab === 'star' && state.items[q.uid]?.star));
+  const weak = weakness(lessons, state.items);
   const practice = usePractice();
   return (
     <>
@@ -40,8 +44,10 @@ export function Review() {
       <div className="actions" aria-label="أقسام المراجعة" role="group">
         {(
           [
+            ['today', 'مراجعة اليوم'],
             ['bad', 'أخطائي'],
             ['star', 'المفضلة'],
+            ['weak', 'نقاط الضعف'],
             ['history', 'السجل'],
           ] as const
         ).map(([id, label]) => (
@@ -50,7 +56,32 @@ export function Review() {
           </button>
         ))}
       </div>
-      {tab === 'history' ? (
+      {tab === 'weak' ? (
+        <section className="card weak-list">
+          {weak.length ? (
+            <>
+              <p className="muted">دروسك من الأضعف إلى الأقوى حسب إجاباتك في الكويز. ابدأ بالأعلى.</p>
+              {weak.map(({ lesson, tried, accuracy }) => (
+                <div className="weak-row" key={lesson.id}>
+                  <span className="weak-name">
+                    <LessonName of={lesson} />
+                    <small>
+                      <bdi>{tried}</bdi> إجابة
+                    </small>
+                  </span>
+                  <progress aria-label={'نسبة الصواب'} max={100} value={accuracy} />
+                  <bdi className="chip">{accuracy}٪</bdi>
+                  <Link className="button" to={'/quiz?lesson=' + lesson.id}>
+                    كويز
+                  </Link>
+                </div>
+              ))}
+            </>
+          ) : (
+            <p>حل كويز واحد على الأقل وهتظهر هنا نقاط ضعفك.</p>
+          )}
+        </section>
+      ) : tab === 'history' ? (
         <div className="stack">
           {state.history.length ? (
             state.history.map((result, i) => (
@@ -78,13 +109,18 @@ export function Review() {
         <>
           <div className="actions">
             <button className="primary" disabled={!selected.length} onClick={() => practice(selected)}>
-              تدرّب على هذه الأسئلة
+              {tab === 'today' ? 'ابدأ مراجعة اليوم' : 'تدرّب على هذه الأسئلة'}
             </button>
             <span>
               <bdi>{selected.length}</bdi> سؤال
             </span>
           </div>
-          {!selected.length && <p>لا توجد أسئلة في هذه القائمة.</p>}
+          {tab === 'today' && (
+            <p className="muted">
+              الأسئلة اللي جه ميعاد مراجعتها: الغلط يرجع بعد يوم، والصح بعد ٣ أيام ثم أسبوع ثم أسبوعين.
+            </p>
+          )}
+          {!selected.length && <p>{tab === 'today' ? 'مفيش مراجعة مستحقة النهاردة، شغل حلو!' : 'لا توجد أسئلة في هذه القائمة.'}</p>}
           <div className="stack">
             {selected.map((item) => (
               <article className="card question" key={item.uid}>

@@ -7,6 +7,8 @@ export interface Progress {
   bad: number;
   last: number;
   star: boolean;
+  /** Leitner box 0..5 used for the daily review. */
+  box?: number;
 }
 export const emptyEntry: Progress = { seen: false, ok: 0, bad: 0, last: 0, star: false };
 export type DigitStyle = 'arabic' | 'english';
@@ -147,6 +149,7 @@ export function migrate(value: unknown): State {
       !count(entry.ok) ||
       !count(entry.bad) ||
       !count(entry.last) ||
+      (entry.box !== undefined && !count(entry.box)) ||
       typeof entry.seen !== 'boolean' ||
       typeof entry.star !== 'boolean'
     )

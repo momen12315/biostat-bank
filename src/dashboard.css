@@ -892,3 +892,15 @@ progress::-moz-progress-bar {
   .setup-simple { padding-bottom: 0; }
   .mini-lessons li small { flex: 1; }
 }
+
+/* ---- watermark ---- */
+body::after { content: ''; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27220%27%3E%3Ctext%20x%3D%27150%27%20y%3D%27110%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate(-24%20150%20110)%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2724%27%20font-weight%3D%27700%27%20fill%3D%27%232f7f78%27%20fill-opacity%3D%270.085%27%3EMomen%20Gaber%3C%2Ftext%3E%3C%2Fsvg%3E"); background-size: 300px 220px; }
+@media print { body::after { position: fixed; } }
+/* ---- model exam, weak points ---- */
+.model-exam { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.model-exam small { color: var(--muted); }
+.weak-list { display: grid; gap: 12px; }
+.weak-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(80px, 1fr) auto auto; gap: 10px; align-items: center; }
+.weak-name { display: grid; line-height: 1.4; }
+.weak-name small { color: var(--muted); }
+@media (max-width: 640px) { .weak-row { grid-template-columns: 1fr auto; } .weak-row progress { grid-column: 1 / -1; order: 3; } }
