@@ -58,7 +58,7 @@ export default defineConfig(({ mode }) => {
           self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(prefix) && k !== key).map(k => caches.delete(k)))).then(() => self.clients.claim())));
           self.addEventListener('fetch', event => {
             if (event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
-            event.respondWith(caches.open(key).then(cache => cache.match(event.request.mode === 'navigate' ? './index.html' : event.request).then(hit => hit || fetch(event.request))));
+            event.respondWith(event.request.mode === 'navigate' ? fetch(event.request).catch(() => caches.open(key).then(cache => cache.match('./index.html'))) : caches.open(key).then(cache => cache.match(event.request).then(hit => hit || fetch(event.request))));
           });`,
               });
             },
