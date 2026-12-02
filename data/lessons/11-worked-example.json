@@ -1,0 +1,6 @@
+{
+  "id": "worked-example",
+  "items": [
+    {"n":"1","p":8,"t":"calc","q":"Given the following data 5, 10, 15, 10 and 20, find: Mean - Median - and Standard deviation.","data":[5,10,15,10,20],"ask":["mean","median","sd"],"sample":true,"a":{"mean":12,"median":10,"sd":5.7},"steps":["Sum = 5 + 10 + 15 + 10 + 20 = 60, so Mean = 60 / 5 = 12","Order the data: 5, 10, 10, 15, 20 -> the middle (3rd) value is 10, so Median = 10","x - mean: -7, -2, -2, 3, 8","(x - mean)^2: 49, 4, 4, 9, 64 -> Sum of squared deviations = 130","Divide by n - 1 (sample): s^2 = 130 / (5 - 1) = 32.5","Standard deviation s = sqrt(32.5) = 5.70"],"ar":{"q":"البيانات التالية: 5, 10, 15, 10, 20. أوجد: المتوسط - الوسيط - الانحراف المعياري.","steps":["المجموع = 5 + 10 + 15 + 10 + 20 = 60، إذن المتوسط = 60 ÷ 5 = 12","نرتب البيانات: 5, 10, 10, 15, 20 ← القيمة الوسطى (الثالثة) هي 10، إذن الوسيط = 10","x − المتوسط: ‎-7, -2, -2, 3, 8","(x − المتوسط)²: 49, 4, 4, 9, 64 ← مجموع مربعات الانحرافات = 130","نقسم على n − 1 (عينة): التباين s² = 130 ÷ (5 − 1) = 32.5","الانحراف المعياري s = √32.5 ≈ 5.70"]},"c":["sd-steps","variance-sd"]}
+  ]
+}

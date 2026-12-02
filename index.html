@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F7F6">
+<script>
+  try {
+    const saved = JSON.parse(localStorage.getItem('biostat-bank:v1'));
+    if (saved?.version === 1) {
+      const settings = saved.settings;
+      if (settings?.theme === 'dark' ||
+          (settings?.theme === 'auto' && (settings.digits === 'arabic' || settings.digits === 'english'))) {
+        document.documentElement.dataset.theme = settings.theme;
+      }
+    }
+  } catch {}
+</script>
+<meta name="description" content="مذاكرة بنك الإحصاء الحيوي وحل أسئلته بالإنجليزية والعربية دون اتصال.">
+<title>بنك الإحصاء</title>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

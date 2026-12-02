@@ -1,0 +1,20 @@
+{
+  "id": "vital-tf",
+  "items": [
+    {"n":"1","p":17,"t":"tf","q":"Incidence rate measures the total number of cases present in a population.","a":false,"x":"That is prevalence; incidence counts new cases only.","ar":{"q":"معدل الحدوث يقيس إجمالي عدد الحالات الموجودة في مجتمع.","x":"هذا هو الانتشار؛ الحدوث يعدّ الحالات الجديدة فقط."},"c":["incidence-prevalence"]},
+    {"n":"2","p":17,"t":"tf","q":"Crude Death Rate includes age-specific mortality.","a":false,"x":"The crude rate ignores age structure.","ar":{"q":"معدل الوفيات الخام يشمل الوفيات النوعية بالعمر.","x":"المعدل الخام لا يراعي التركيب العمري."},"c":["mortality-rates"]},
+    {"n":"3","p":17,"t":"tf","q":"Total Fertility Rate is useful for international comparisons.","a":true,"ar":{"q":"معدل الخصوبة الكلي مفيد للمقارنات الدولية."},"c":["fertility-rates"]},
+    {"n":"4","p":17,"t":"tf","q":"Case Fatality Rate measures the contribution of a disease to overall mortality.","a":false,"x":"That is the proportionate mortality rate. CFR = deaths from a disease / cases of that disease.","ar":{"q":"معدل الوفاة بين المصابين يقيس مساهمة المرض في الوفيات الكلية.","x":"هذا هو معدل الوفيات النسبي. معدل الوفاة بين المصابين = وفيات المرض ÷ حالات نفس المرض."},"c":["cfr"]},
+    {"n":"5","p":17,"t":"tf","q":"Age-Specific Fertility Rate considers all women aged 15-49.","a":false,"x":"ASFR considers women in a specific age interval.","ar":{"q":"معدل الخصوبة النوعي بالعمر يشمل كل النساء في عمر 15-49.","x":"هذا المعدل يخص النساء في فئة عمرية محددة."},"c":["fertility-rates"]},
+    {"n":"6","p":17,"t":"tf","q":"Hospital Bed Turnover Rate indicates how efficiently beds are utilized.","a":true,"ar":{"q":"معدل دوران السرير في المستشفى يوضح مدى كفاءة استخدام الأسرّة."},"c":["alos-turnover"]},
+    {"n":"7","p":17,"t":"tf","q":"Proportionate Death Rate measures disease severity.","a":false,"x":"Severity is measured by the case fatality rate.","ar":{"q":"معدل الوفيات النسبي يقيس شدة المرض.","x":"شدة المرض تُقاس بمعدل الوفاة بين المصابين."},"c":["mortality-rates","cfr"]},
+    {"n":"8","p":17,"t":"tf","q":"General Fertility Rate does not consider marital status.","a":true,"ar":{"q":"معدل الخصوبة العام لا يراعي الحالة الزوجية."},"c":["fertility-rates"]},
+    {"n":"9","p":17,"t":"tf","q":"Neonatal Mortality Rate includes deaths from 28 days to 12 months.","a":false,"x":"Neonatal = the first 28 days; 28 days to 12 months is post-neonatal.","ar":{"q":"معدل وفيات حديثي الولادة يشمل الوفيات من 28 يومًا إلى 12 شهرًا.","x":"حديثو الولادة = أول 28 يومًا؛ أما من 28 يومًا إلى 12 شهرًا فهي فترة ما بعد الوليد."},"c":["infant-maternal"]},
+    {"n":"10","p":17,"t":"tf","q":"Postoperative Death Rate is measured for deaths within 10 days of surgery.","a":true,"ar":{"q":"يُقاس معدل الوفيات بعد الجراحة للوفيات خلال 10 أيام من الجراحة."},"c":["hospital-infection-death"]},
+    {"n":"11","p":17,"t":"tf","q":"Maternal Mortality Ratio is calculated per 100,000 live births.","a":true,"ar":{"q":"تُحسب نسبة وفيات الأمهات لكل 100,000 مولود حي."},"c":["infant-maternal"]},
+    {"n":"12","p":17,"t":"tf","q":"Prevalence rate depends on incidence rate and disease duration.","a":true,"ar":{"q":"معدل الانتشار يعتمد على معدل الحدوث ومدة المرض."},"c":["incidence-prevalence"]},
+    {"n":"13","p":17,"t":"tf","q":"Crude Birth Rate considers population structure.","a":false,"x":"The crude rate ignores population structure.","ar":{"q":"معدل المواليد الخام يراعي التركيب السكاني.","x":"المعدل الخام لا يراعي التركيب السكاني."},"c":["fertility-rates"]},
+    {"n":"14","p":17,"t":"tf","q":"Hospital Infection Rate includes only postoperative infections.","a":false,"ar":{"q":"معدل العدوى بالمستشفى يشمل العدوى بعد الجراحة فقط."},"c":["hospital-infection-death"]},
+    {"n":"15","p":17,"t":"tf","q":"Inpatient Bed Occupancy Percentage measures hospital utilization.","a":true,"ar":{"q":"نسبة إشغال الأسرّة للمرضى المقيمين تقيس استخدام المستشفى."},"c":["alos-turnover"]}
+  ]
+}

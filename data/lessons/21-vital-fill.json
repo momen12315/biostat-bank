@@ -1,0 +1,20 @@
+{
+  "id": "vital-fill",
+  "items": [
+    {"n":"1","p":17,"t":"fill","q":"Incidence rate is calculated as the number of ........ cases per 1000 population at risk.","a":"new","ar":{"q":"يُحسب معدل الحدوث كعدد الحالات ........ لكل 1000 من السكان المعرّضين للخطر.","a":"الجديدة"},"c":["incidence-prevalence"]},
+    {"n":"2","p":17,"t":"fill","q":"Crude Birth Rate is the number of ........ births per 1000 mid-year population.","a":"live","ar":{"q":"معدل المواليد الخام هو عدد المواليد ........ لكل 1000 من السكان في منتصف العام.","a":"الأحياء"},"c":["fertility-rates"]},
+    {"n":"3","p":17,"t":"fill","q":"The Neonatal Mortality Rate measures deaths within the first ........ days of life.","a":"28","ar":{"q":"يقيس معدل وفيات حديثي الولادة الوفيات خلال أول ........ يومًا من العمر.","a":"28"},"c":["infant-maternal"]},
+    {"n":"4","p":17,"t":"fill","q":"General Fertility Rate considers women aged ........ years.","a":"15-49","alt":["15 to 49","15–49"],"ar":{"q":"يشمل معدل الخصوبة العام النساء في عمر ........ سنة.","a":"15-49"},"c":["fertility-rates"]},
+    {"n":"5","p":18,"t":"fill","q":"The formula for Crude Death Rate is total deaths per ........ population x 1000.","a":"mid-year","alt":["midyear","mid year"],"ar":{"q":"معادلة معدل الوفيات الخام: إجمالي الوفيات لكل ........ من السكان × 1000.","a":"منتصف العام"},"c":["mortality-rates"]},
+    {"n":"6","p":18,"t":"fill","q":"Total Fertility Rate indicates the average number of ........ a woman will have in her lifetime.","a":"children","ar":{"q":"يوضح معدل الخصوبة الكلي متوسط عدد ........ الذي ستنجبه المرأة خلال حياتها.","a":"الأطفال"},"c":["fertility-rates"]},
+    {"n":"7","p":18,"t":"fill","q":"Hospital Infection Rate measures the number of infections per total ........ .","a":"discharges","ar":{"q":"يقيس معدل العدوى بالمستشفى عدد حالات العدوى لكل إجمالي ........ .","a":"حالات الخروج"},"c":["hospital-infection-death"]},
+    {"n":"8","p":18,"t":"fill","q":"Postoperative Death Rate calculates deaths within ........ days of surgery.","a":"10","ar":{"q":"يحسب معدل الوفيات بعد الجراحة الوفيات خلال ........ أيام من الجراحة.","a":"10"},"c":["hospital-infection-death"]},
+    {"n":"9","p":18,"t":"fill","q":"Age-Specific Fertility Rate considers women in specific ........ intervals.","a":"age","ar":{"q":"يراعي معدل الخصوبة النوعي بالعمر النساء في ........ محددة.","a":"فئات عمرية"},"c":["fertility-rates"]},
+    {"n":"10","p":18,"t":"fill","q":"Stillbirth Rate is the number of stillbirths per ........ births.","a":"1000","alt":["1,000"],"ar":{"q":"معدل المواليد الموتى هو عدد ولادات الأجنة الميتة لكل ........ ولادة.","a":"1000"},"c":["infant-maternal"]},
+    {"n":"11","p":18,"t":"fill","q":"Case Fatality Rate measures disease severity by comparing deaths to total ........ .","a":"cases","ar":{"q":"يقيس معدل الوفاة بين المصابين شدة المرض بمقارنة الوفيات بإجمالي ........ .","a":"الحالات"},"c":["cfr"]},
+    {"n":"12","p":18,"t":"fill","q":"Proportionate Death Rate compares deaths from a specific cause to ........ deaths.","a":"total","ar":{"q":"يقارن معدل الوفيات النسبي الوفيات بسبب معين بإجمالي ........ .","a":"الوفيات (الكلية)"},"c":["mortality-rates"]},
+    {"n":"13","p":18,"t":"fill","q":"Inpatient Bed Occupancy Percentage is calculated using total ........ days.","a":"patient","ar":{"q":"تُحسب نسبة إشغال الأسرّة باستخدام إجمالي أيام ........ .","a":"المرضى"},"c":["alos-turnover"]},
+    {"n":"14","p":18,"t":"fill","q":"Maternal Mortality Ratio is calculated per 100,000 ........ births.","a":"live","ar":{"q":"تُحسب نسبة وفيات الأمهات لكل 100,000 مولود ........ .","a":"حي"},"c":["infant-maternal"]},
+    {"n":"15","p":18,"t":"fill","q":"The Perinatal Mortality Rate includes stillbirths and deaths in the first ........ days.","a":"7","ar":{"q":"يشمل معدل وفيات ما حول الولادة الأجنة الميتة والوفيات في أول ........ أيام.","a":"7"},"c":["infant-maternal"]}
+  ]
+}

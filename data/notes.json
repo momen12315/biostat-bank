@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "groups": [
+    {"id":"basics","title":"Statistics basics","titleAr":"أساسيات الإحصاء","descAr":"الإحصاء الوصفي والاستدلالي، البيانات والمعلومات، المجتمع والعينة"},
+    {"id":"variables","title":"Variables","titleAr":"المتغيرات","descAr":"أنواع المتغيرات: اسمي، ترتيبي، متقطع، متصل"},
+    {"id":"center","title":"Central tendency","titleAr":"مقاييس النزعة المركزية","descAr":"المتوسط والوسيط والمنوال ومتى نستخدم كل واحد"},
+    {"id":"spread","title":"Dispersion","titleAr":"مقاييس التشتت","descAr":"المدى والربيعات والتباين والانحراف المعياري وخطوات حسابه"},
+    {"id":"distribution","title":"Distributions","titleAr":"التوزيعات","descAr":"المنحنى الطبيعي وقاعدة 68-95-99.7 والتوزيع الملتوي"},
+    {"id":"presentation","title":"Tables & graphs","titleAr":"الجداول والرسوم البيانية","descAr":"الجداول والرسوم: أعمدة، دائرة، خط، مدرج، انتشار"},
+    {"id":"tests","title":"Tests & screening","titleAr":"الاختبارات الإحصائية والفحص","descAr":"اختيار الاختبار الإحصائي، واختبارات الفحص والمعيار الذهبي"},
+    {"id":"vital","title":"Vital statistics","titleAr":"الإحصاءات الحيوية","descAr":"الحدوث والانتشار، معدلات الوفيات والخصوبة، وفيات الأطفال والأمهات"},
+    {"id":"hospital","title":"Hospital statistics","titleAr":"إحصاءات المستشفى","descAr":"متوسط الإقامة، دوران السرير، العدوى والوفيات الجراحية"}
+  ],
+  "concepts": [
+    {
+      "id": "stat-what", "group": "basics", "title": "What is statistics?", "titleAr": "ما هو الإحصاء والإحصاء الحيوي؟",
+      "body": "الإحصاء (Statistics) هو علم جمع البيانات وتنظيمها وتحليلها وتفسيرها وعرضها، عشان نفهم الأنماط ونتخذ قرارات. والإحصاء الحيوي (Biostatistics) هو نفس العلم لكن مطبَّق على البيانات الصحية والبيولوجية. خطواته الأساسية: نجمع البيانات (Collect) ← ننظّمها (Organize) ← نحلّلها (Analyze) ← نفسّرها (Interpret)، وفي الآخر نوصل لقرار. والطرق الإحصائية تنفع تتطبق على مستويات مختلفة (مستشفى، محافظة، دولة).",
+      "points": ["خطوات الإحصاء: Collect – Organize – Analyze – Interpret (ثم Present)","معالجة البيانات (Data processing) تؤدي إلى اتخاذ القرار","من أهدافه: توفير أدوات لجمع البيانات وتنظيمها وتفسيرها، والمساعدة في اتخاذ القرار والبحث","في اختيارات البنك: الإحصاء هو علم «العدّ / الأرقام» (Numbering)","نوعان رئيسيان: Descriptive و Inferential"],
+      "tip": "احفظ الترتيب: Collect → Organize → Analyze → Interpret."
+    },
+    {
+      "id": "data-info-var", "group": "basics", "title": "Variable, data, information", "titleAr": "المتغير والبيانات والمعلومات",
+      "body": "المتغير (Variable) هو أي شيء قيمته بتتغير من شخص لشخص (العمر، الجنس، فصيلة الدم). لما نقيس المتغير بنحصل على قيم اسمها البيانات (Data). ولما نعالج البيانات ونفسّرها ونطلع منها معنى مفيد بتبقى معلومات (Information) أو معرفة، ومن المعلومات بنتخذ القرار (Decision making).",
+      "points": ["Variable = شيء قيمته تتغير (age, sex, blood type)","Data = القيم اللي بنحصل عليها عند قياس المتغير","Information = ترجمة البيانات إلى معرفة ذات معنى","القرار يطلع من المعلومات (Information) وليس من البيانات الخام","السلسلة: Variable → Data → Information → Decision"],
+      "tip": "المتغير هو «السؤال»، والبيانات هي «الأرقام»، والمعلومات هي «المعنى».",
+      "trap": "الامتحان بيبدّل التعريفات: «Data is something whose value can vary» غلط (ده Variable)، و«Information are the values you get when you measure» غلط (دي Data)."
+    },
+    {
+      "id": "desc-vs-infer", "group": "basics", "title": "Descriptive vs inferential statistics", "titleAr": "الإحصاء الوصفي مقابل الاستدلالي",
+      "body": "الإحصاء الوصفي (Descriptive) بيلخّص ويصف البيانات اللي عندك: جداول، رسوم، متوسط، وسيط، منوال، انحراف معياري. أما الإحصاء الاستدلالي (Inferential) فبيعمل استنتاجات عن المجتمع (Population) من خلال فحص نتائج العينة (Sample)، زي اختبارات المقارنة والارتباط.",
+      "points": ["Descriptive: ينظّم ويلخّص ويصف مقاييس العينة (organize, summarize, describe)","Inferential: يعمل استنتاجات عن المجتمع من نتائج العينة","أنواع التحليل الإحصائي نوعان فقط: Descriptive + Inferential","الاختبارات (t-test, chi-square, correlation) تندرج تحت الاستدلالي"],
+      "tip": "Descriptive = «يوصف»، Inferential = «يستنتج».",
+      "trap": "في صح/غلط بيبدّلوا الاسمين: «Descriptive statistics make statements about a population» غلط."
+    },
+    {
+      "id": "pop-sample", "group": "basics", "title": "Population, sample, parameter, statistic", "titleAr": "المجتمع والعينة والمعلمة والإحصائية",
+      "body": "المجتمع (Population) هو كل الوحدات اللي تهمنا في الدراسة. العينة (Sample) هي جزء من المجتمع بنختاره للدراسة. لو حسبنا قيمة وصفية (زي المتوسط) من المجتمع كله تُسمّى معلمة (Parameter)، ولو حسبناها من العينة تُسمّى إحصائية (Statistic).",
+      "points": ["Population → Parameter","Sample → Statistic","Population = set of all units of interest","Sample = a part of the population selected for study"],
+      "tip": "حرف الـ P مع الـ P (Population – Parameter)، وحرف الـ S مع الـ S (Sample – Statistic).",
+      "trap": "عكس المصطلحين شائع جدًا في الامتحان: «descriptive value for a population is called a statistic» غلط."
+    },
+    {
+      "id": "var-classification", "group": "variables", "title": "Classification of variables", "titleAr": "تصنيف المتغيرات",
+      "body": "المتغيرات نوعان رئيسيان: نوعية / وصفية (Qualitative = Categorical) وكمية / عددية (Quantitative = Metric). النوعي بيتقسم إلى اسمي (Nominal) وترتيبي (Ordinal). والكمي بيتقسم إلى متقطع (Discrete) ومتصل (Continuous).",
+      "points": ["Qualitative (Categorical): Nominal أو Ordinal","Quantitative (Metric): Discrete أو Continuous","اسمي: الجنس، فصيلة الدم، الجنسية","ترتيبي: شدة الألم أو المرض، المستوى التعليمي، تقدير الأداء","متقطع: عدد الأطفال، عدد السجائر يوميًا","متصل: العمر، الوزن، الطول، ضغط الدم، سكر الدم"],
+      "tip": "اسأل نفسك: هل هو «كلمة / فئة» (نوعي) ولا «رقم» (كمي)؟ وبعدين: له ترتيب؟ هو عدّ ولا قياس؟",
+      "trap": "المتغير الترتيبي يفضل نوعيًا حتى لو له ترتيب."
+    },
+    {
+      "id": "var-nominal-ordinal", "group": "variables", "title": "Nominal vs ordinal", "titleAr": "الاسمي والترتيبي",
+      "body": "في الاسمي (Nominal) الفئات مالهاش ترتيب أو تدرّج (الجنس: ذكر / أنثى، فصيلة الدم، الجنسية). في الترتيبي (Ordinal) الفئات لها ترتيب واضح لكن المسافات بينها مش متساوية (شدة الألم: خفيف < متوسط < شديد، المستوى التعليمي: ابتدائي < ثانوي < جامعي، تقدير الأداء: جيد < جيد جدًا < ممتاز). الاتنين بيندرجوا تحت المتغيرات النوعية / الفئوية (Categorical).",
+      "points": ["Nominal: no order or ranking","Ordinal: ordered / ranked in increasing or decreasing order","Academic performance (Good, V. Good) و Pain level و Education level = Ordinal","Categorical variables can be nominal or ordinal"],
+      "tip": "كلمة Ordinal فيها «Order» — بتفكّرك بالترتيب.",
+      "trap": "سؤال Academic performance: في الموقع تم اعتماده «نوعي ترتيبي» (كما في شيت 1)، رغم أن نموذج إجابة امتحان 2023 مكتوب فيه quantitative — راجع ملاحظة السؤال واسأل الدكتور."
+    },
+    {
+      "id": "var-discrete-continuous", "group": "variables", "title": "Discrete vs continuous", "titleAr": "المتقطع والمتصل",
+      "body": "المتقطع (Discrete) قيمه منفصلة (أعداد صحيحة غالبًا) وبنحصل عليها بالعدّ: عدد المواليد لكل أم، عدد السجائر في اليوم، عدد الأسرّة. المتصل (Continuous) يأخذ أي قيمة داخل مدى معين بما فيها الكسور وبنحصل عليه بالقياس: العمر، الوزن، الطول، ضغط الدم، سكر الدم، درجة الحرارة.",
+      "points": ["Discrete = values are separated (counts)","Continuous = any numerical value within the variable's range (measurements)","Age, weight, height, blood pressure, blood sugar = Continuous","Births per mother, cigarettes per day = Discrete","Pulse = Quantitative Discrete (ص1 رقم 12، ص4 رقم 22، توصيل ص2)"],
+      "tip": "عدّ ← متقطع، قياس ← متصل.",
+      "trap": "في صح/غلط ص9 رقم 5 و13 مكتوب إن النبض / معدل ضربات القلب متصل، وده بيخالف باقي البنك (متقطع). اتبع مفتاح الدكتور."
+    },
+    {
+      "id": "var-measures", "group": "variables", "title": "Which measures for which variable type", "titleAr": "أي مقياس لأي نوع من المتغيرات",
+      "body": "المتغيرات النوعية بنتعامل معاها بالعدّ (Counting) وبنعبّر عنها بالتناسبات / النسب المئوية (Proportions) والنسب (Ratios). أما المتغيرات الكمية فنستخدم معها مقاييس النزعة المركزية (متوسط، وسيط، منوال) ومقاييس التشتت (مدى، انحراف معياري...). والمنوال هو الاستثناء لأنه يصلح للنوعي والكمي.",
+      "points": ["Qualitative → counting, proportions, ratios","Quantitative → central tendency + dispersion","Mode can be used for categorical or numerical data","Chi-square للنوعي، t-test للكمي"],
+      "tip": "نوعي = نعدّ ونحسب نسبة، كمي = نحسب متوسط وانحراف.",
+      "trap": "«Measures of central tendency and dispersion for qualitative variables» غلط، و«Proportions and ratios for quantitative variables» غلط."
+    },
+    {
+      "id": "mean", "group": "center", "title": "Mean", "titleAr": "المتوسط الحسابي",
+      "body": "المتوسط (Mean / Average) = مجموع كل القيم ÷ عددها. بيعبّر عن «مركز ثقل» البيانات، وبيتأثر بالقيم المتطرفة (Extreme values). بنستخدمه مع البيانات المتماثلة / الطبيعية ومعه الانحراف المعياري.",
+      "points": ["Mean = Σx ÷ n","يتأثر بالقيم المتطرفة","17, 14, 19, 5, 11, 6 ← المجموع 72 ÷ 6 = 12","11, 12, 10, 15, 5, 7 ← المجموع 60 ÷ 6 = 10","25, 18, 5, 12, 24, 16 ← المجموع 100 ÷ 6 ≈ 16.7"],
+      "tip": "اجمع كل القيم واقسم على عددها.",
+      "example": "40, 35, 39, 45, 36, 38, 54 ← المجموع 287 ÷ 7 = 41."
+    },
+    {
+      "id": "median", "group": "center", "title": "Median", "titleAr": "الوسيط",
+      "body": "الوسيط (Median) هو القيمة اللي في النص بعد ترتيب البيانات تصاعديًا أو تنازليًا، وبيقسم البيانات نصفين. لو عدد القيم فردي: الوسيط هو القيمة رقم (n+1) ÷ 2. لو عدد القيم زوجي: الوسيط هو متوسط القيمتين الوسطيتين. ومش بيتأثر بالقيم المتطرفة.",
+      "points": ["رتّب البيانات الأول!","n فردي ← القيمة رقم (n+1)/2 (9 قيم ← الخامسة، 21 قيمة ← الحادية عشرة)","n زوجي ← متوسط القيمتين الوسطيتين (10 قيم ← الخامسة والسادسة)","لا يتأثر بالقيم المتطرفة"],
+      "tip": "ما تنساش الترتيب قبل ما تختار الوسط.",
+      "example": "1, 2, 4, 6, 8, 10, 11, 13 (8 قيم) ← (6 + 8) ÷ 2 = 7. وفي 7, 9, 4, 2, 8 بعد الترتيب 2, 4, 7, 8, 9 ← الوسيط 7.",
+      "trap": "الوسيط مش المنوال (الأكثر تكرارًا) — صح/غلط بيبدّلوا بينهم."
+    },
+    {
+      "id": "mode", "group": "center", "title": "Mode", "titleAr": "المنوال",
+      "body": "المنوال (Mode) هو القيمة الأكثر تكرارًا. ممكن ما يكونش فيه منوال خالص (كل القيم مرة واحدة)، وممكن يكون فيه أكثر من منوال (Bimodal / Multimodal)، وبيصلح للبيانات الفئوية والعددية. وهو من المقاييس اللي ما بتتأثرش بالقيم المتطرفة.",
+      "points": ["قد لا يوجد منوال (مثال: 1, 3, 6, 7, 8)","قد يوجد أكثر من منوال (0, 6, 4, 8, 0, 6 ← 0 و 6)","يصلح للنوعي والكمي","من المقاييس اللي ممكن يكون ليها أكثر من قيمة"],
+      "tip": "المنوال = «الموضة» = الأكثر انتشارًا.",
+      "example": "لو 5 حالات عمرها 20 و3 عمرها 23 و4 عمرها 30 و2 عمرها 25 ← المنوال 20 لأنه الأكثر تكرارًا."
+    },
+    {
+      "id": "choose-center", "group": "center", "title": "Mean or median?", "titleAr": "متى المتوسط ومتى الوسيط؟",
+      "body": "لو التوزيع متماثل (Symmetrical / Normal) بنعرض البيانات بالمتوسط والانحراف المعياري (Mean ± SD). لو التوزيع ملتوي (Skewed) أو فيه قيم متطرفة بنعرضها بالوسيط والمدى الربيعي (Median & IQR) لأن المتوسط بيتشدّ ناحية القيم المتطرفة.",
+      "points": ["Symmetrical ← Mean & SD","Skewed ← Median & IQR","غير حساسة للقيم المتطرفة: Median, Mode, IQR","أعمار 20, 24, 28, 32, 100: المتوسط 40.8 مشدود بـ 100، والوسيط 28 هو الأنسب"],
+      "tip": "ملتوي = وسيط، طبيعي = متوسط."
+    },
+    {
+      "id": "midrange", "group": "center", "title": "Midrange", "titleAr": "منتصف المدى",
+      "body": "منتصف المدى (Midrange) = (أكبر قيمة + أصغر قيمة) ÷ 2، يعني هو متوسط أكبر وأصغر قيمة. مش هو المدى (Range) اللي هو الفرق بينهم، وكمان مش من مقاييس التشتت.",
+      "points": ["Midrange = (max + min) / 2","Range = max − min","Midrange ليس من مقاييس التشتت (MCQ ص6 رقم 53)"],
+      "tip": "Mid = متوسط، Range = فرق.",
+      "trap": "«Mid-range is the difference between the largest and the smallest» غلط."
+    },
+    {
+      "id": "range", "group": "spread", "title": "Range", "titleAr": "المدى",
+      "body": "المدى (Range) = أكبر قيمة − أصغر قيمة. هو أبسط مقياس للتغير (Simplest measure of variation) لكنه بيتأثر بالقيم المتطرفة لأنه بيعتمد على قيمتين بس.",
+      "points": ["Range = Max − Min","أبسط مقياس للتباين","المنوال ليس أبسط مقياس للتباين","8, 9, 10, 11, 12 ← 12 − 8 = 4"],
+      "tip": "كبير ناقص صغير."
+    },
+    {
+      "id": "quartiles-iqr", "group": "spread", "title": "Quartiles, IQR, percentiles", "titleAr": "الربيعات والمدى الربيعي والمئينات",
+      "body": "الربيعات (Quartiles) هي 3 نقط تقسم البيانات المرتبة إلى 4 أجزاء متساوية: Q1 (25% من البيانات أقل منه و75% أكبر منه)، Q2 هو الوسيط (50%)، Q3 (75%). المدى الربيعي IQR = Q3 − Q1 ويشمل الـ 50% الوسطى من البيانات. أما المئينات (Percentiles) فتقسم البيانات إلى 100 جزء: المئين 50 = الوسيط = Q2، والمئين 75 = Q3.",
+      "points": ["Quartiles → 4 equal parts | Percentiles → 100 parts","Q1: 25% lower & 75% greater","Q2 = Median = 50th percentile","IQR = Q3 − Q1 (50% of the ranked scores)","IQR غير حساس للقيم المتطرفة"],
+      "tip": "ربيع = رُبع (4)، مئين = مئة (100).",
+      "trap": "«Quartiles divide the data into 100 parts» غلط — دي المئينات."
+    },
+    {
+      "id": "variance-sd", "group": "spread", "title": "Variance and standard deviation", "titleAr": "التباين والانحراف المعياري",
+      "body": "الانحراف المعياري (SD) بيقول لنا البيانات متشتتة قد إيه حوالين المتوسط: SD أكبر = انتشار أوسع. وبنستخدمه مع البيانات ذات التوزيع الطبيعي (Normally distributed) ومعه المتوسط. التباين (Variance) هو مربع الانحراف المعياري، يعني SD = √Variance. وللعيّنة بنقسم على (n − 1) مش على n.",
+      "points": ["SD = √Variance","Sample variance = Σ(x − x̄)² ÷ (n − 1)","SD أكبر = تشتت أكبر","SD للبيانات الطبيعية؛ للبيانات الملتوية نستخدم IQR","SD مقياس تشتت وليس مقياس نزعة مركزية"],
+      "tip": "عيّنة = n − 1.",
+      "trap": "«SD is used for data which are not normally distributed» غلط."
+    },
+    {
+      "id": "sd-steps", "group": "spread", "title": "Steps to calculate SD", "titleAr": "خطوات حساب الانحراف المعياري",
+      "body": "اتبع الخطوات بالترتيب: (1) رتّب البيانات (للوسيط والمنوال). (2) احسب المتوسط x̄. (3) لكل قيمة احسب x − x̄ ثم مربعه (x − x̄)². (4) اجمع المربعات Σ(x − x̄)². (5) اقسم على (n − 1) للعيّنة فتحصل على التباين. (6) خذ الجذر التربيعي فتحصل على SD.",
+      "points": ["مجموع (x − x̄) لازم يساوي صفر (للتأكد)","5, 10, 10, 15, 20 ← x̄ = 12 ← Σ = 130 ← 130 ÷ 4 = 32.5 ← SD = 5.70","1, 7, 8, 3, 6 ← x̄ = 5 ← Σ = 34 ← 34 ÷ 4 = 8.5 ← SD = 2.915","0, 6, 4, 8, 0, 6 ← x̄ = 4 ← Σ = 56 ← 56 ÷ 5 = 11.2 ← SD = 3.347","2, 4, 4, 4, 5, 5, 7, 9 ← x̄ = 5 ← Σ = 32 ← 32 ÷ 7 = 4.57 ← SD = 2.14"],
+      "tip": "جدول من 3 أعمدة: x | x − x̄ | (x − x̄)².",
+      "trap": "ما تنساش القسمة على n − 1 وما تنساش الجذر في الآخر."
+    },
+    {
+      "id": "dispersion-overview", "group": "spread", "title": "Measures of dispersion", "titleAr": "مقاييس التشتت",
+      "body": "مقاييس التشتت (التباين) بتقيس مدى انتشار البيانات. الأربعة المذكورة في البنك: المدى (Range)، التباين (Variance)، الانحراف المعياري (SD)، المدى الربيعي (IQR). أبسطها المدى. أما المتوسط والوسيط والمنوال فمقاييس نزعة مركزية، ومنتصف المدى (Midrange) مش من مقاييس التشتت.",
+      "points": ["Range, Variance, Standard Deviation, Interquartile Range","Range = the simplest","Mean / Median / Mode = central tendency","Midrange ≠ a dispersion measure"],
+      "tip": "RVSI: Range, Variance, SD, IQR."
+    },
+    {
+      "id": "normal-curve", "group": "distribution", "title": "Normal distribution curve", "titleAr": "منحنى التوزيع الطبيعي",
+      "body": "المنحنى الطبيعي شكله جرس (Bell-shaped) ومتماثل حول المتوسط، وفيه المتوسط = الوسيط = المنوال، وله قمة واحدة (Unimodal)، والمساحة الكلية تحته = 1 (أو 100%)، و50% من المساحة على كل جانب من المتوسط، وبيمتد للأبد في الاتجاهين، وبيتحدد بالمتوسط والانحراف المعياري.",
+      "points": ["Bell-shaped, symmetric about the mean","Mean = Median = Mode","Total area under the curve = 1","50% of the area on each side of the mean","±1 SD ≈ 68% | ±2 SD ≈ 95% | ±3 SD ≈ 99.7%","Extends infinitely in both directions"],
+      "tip": "جرس + متماثل + (متوسط = وسيط = منوال)."
+    },
+    {
+      "id": "empirical-rule", "group": "distribution", "title": "The 68-95-99.7 rule", "titleAr": "قاعدة 68 – 95 – 99.7",
+      "body": "في التوزيع الطبيعي: المتوسط ± 1 SD يشمل حوالي 68% من البيانات، والمتوسط ± 2 SD يشمل حوالي 95% (بدقة 95.4%)، والمتوسط ± 3 SD يشمل حوالي 99.7%. للحل: اضرب SD في (1 أو 2 أو 3) ثم اطرح الناتج من المتوسط واجمعه عليه. ولو السؤال «أعلى من قيمة معينة» فاستخدم التماثل: اللي بره الفترة بيتقسم نصفين.",
+      "points": ["95% = ± 2 SD (وليس 3)","متوسط 50 وSD 5 ← 95% بين 40 و60","متوسط 60 وSD 10 ← 95.4% بين 40 و80","متوسط 60 وSD 5 ← 95.4% بين 50 و70","68% بين 70 و90 ومتوسط 80 ← SD = 10","IQ: متوسط 100 وSD 10 ← فوق 120 (= +2 SD) حوالي 2.5%","متوسط 55 و(2 SD) = 5 ← حوالي 950 من 1000 مريض بين 50 و60"],
+      "tip": "68 ← 1 SD، 95 ← 2 SD، 99.7 ← 3 SD.",
+      "trap": "«95% within three standard deviations» غلط — هي ± 2 SD."
+    },
+    {
+      "id": "skewed-symmetric", "group": "distribution", "title": "Symmetrical vs skewed", "titleAr": "التوزيع المتماثل والملتوي",
+      "body": "التوزيع المتماثل (Symmetrical) أو الطبيعي: المتوسط = الوسيط = المنوال، ونعرضه بالمتوسط ± SD. التوزيع الملتوي (Skewed): المتوسط ≠ الوسيط ≠ المنوال، ونعرضه بالوسيط والمدى الربيعي. لو لقيت إن المتوسط والوسيط مختلفين يبقى التوزيع ملتوي.",
+      "points": ["Mean = Median ⇒ symmetrical / normal","Mean ≠ Median ⇒ skewed","Symmetrical ← Mean & SD","Skewed ← Median & IQR","Normally distributed data = symmetrical around the mean"],
+      "tip": "المتساوي = متماثل، المختلف = ملتوي.",
+      "trap": "«Symmetrical data are data that follow not normal distribution» غلط."
+    },
+    {
+      "id": "tables-graphs-params", "group": "presentation", "title": "Tables, graphs, parameters", "titleAr": "الجداول والرسوم والمقاييس",
+      "body": "الجداول (Tables) نستخدمها لما نحتاج تفاصيل البيانات. الرسوم البيانية (Graphs / Charts) نستخدمها لما نحتاج انطباع عام وسريع. والمقاييس (Parameters / Numbers) هي ملخص رياضي دقيق ومفيد في المقارنة.",
+      "points": ["Tables ← details","Graphs ← impressions","Parameters (numbers) ← precise mathematical summary, useful for comparison","أي عكس بين الثلاثة = غلط في صح/غلط"],
+      "tip": "تفاصيل = جدول، انطباع = رسم، دقة ومقارنة = مقياس."
+    },
+    {
+      "id": "table-design", "group": "presentation", "title": "Types and design of tables", "titleAr": "أنواع الجداول وتصميمها",
+      "body": "الجدول البسيط (Simple) بيعرض متغير واحد، والجدول المركب (Complex) بيعرض أكثر من متغير. والجدول الجيد له عنوان واضح، وصفوف وأعمدة معنونة، وبيانات موجزة، ووحدة قياس مناسبة، وسهل الفهم والتفسير. والعدد الموصى به لصفوف البيانات في نموذج امتحان 2026 هو 4–12.",
+      "points": ["Simple table = single variable","Complex table = multiple variables","عنوان واضح + عناوين صفوف وأعمدة + وحدة قياس + إيجاز","Recommended number of data rows: 4–12 (امتحان 2026)"],
+      "tip": "بسيط = واحد، مركب = أكتر من واحد.",
+      "trap": "في صح/غلط ص11 رقم 60 مكتوب إن الجدول البسيط يعرض متغيرين (صح) وده بيخالف باقي البنك — راجع ملاحظة السؤال."
+    },
+    {
+      "id": "qual-charts", "group": "presentation", "title": "Bar chart and pie chart", "titleAr": "الأعمدة البيانية والدائرة النسبية",
+      "body": "الأعمدة البيانية (Bar chart) لعرض البيانات النوعية / الفئوية: أعمدة متوازية (غالبًا رأسية) طولها يمثل التكرار أو النسبة، وبينها فراغات، وممكن تتعمل على مستويات مختلفة، والمحور الأفقي فيها فئات مش زمن. أما الدائرة النسبية (Pie chart) فبتعطي فكرة بصرية فورية عن حجم كل جزء من الكل (نسب مئوية).",
+      "points": ["Bar chart: qualitative / categorical, gaps between the bars","Pie chart: relative sizes of the shares of a whole (percentages)","المتغير في الـ Pie chart نوعي (Qualitative)","Bar chart ليس للزمن (ده دور الـ Line chart)"],
+      "tip": "الدائرة = أجزاء الكل."
+    },
+    {
+      "id": "line-map-charts", "group": "presentation", "title": "Line chart and map presentation", "titleAr": "الخط البياني والعرض الخرائطي",
+      "body": "الخط البياني (Line chart) بيعرض قيم متغير واحد مقابل الزمن، والزمن بيتحط على المحور الأفقي. والعرض الخرائطي (Map presentation) بيعرض التوزيع الجغرافي للبيانات ويصلح على مستويات جغرافية مختلفة.",
+      "points": ["Line chart = one variable vs time (time on the horizontal axis)","Map chart = geographical distribution (NOT time)","«Map charts show values of one variable vs time» = False"],
+      "tip": "خط = زمن، خريطة = مكان."
+    },
+    {
+      "id": "histogram-polygon-box", "group": "presentation", "title": "Histogram, frequency polygon, box plot", "titleAr": "المدرج والمضلع التكراري ومخطط الصندوق",
+      "body": "المدرج التكراري (Histogram) لعرض بيانات كمية متصلة (زي الأوزان والأطوال). يشبه الأعمدة البيانية لكن أعمدته متلاصقة بلا فراغات، وهو خاص بمتغير واحد (Univariate). والمضلع التكراري (Frequency polygon) ومخطط الصندوق (Box plot) كمان من التمثيلات البيانية للمتغيرات الكمية.",
+      "points": ["Histogram: continuous quantitative data, bars placed side by side (no gaps)","Univariate: متغير واحد فقط (مش محورين لمتغيرين)","Frequency polygon و Box plot: للمتغيرات الكمية","أوزان المواليد وأطوال الطلاب ← Histogram"],
+      "tip": "Histogram = متلاصق، Bar = بفراغات.",
+      "trap": "«Histogram gives the relative sizes of the shares of a whole» غلط — دي الدائرة النسبية."
+    },
+    {
+      "id": "scatter-diagram", "group": "presentation", "title": "Scatter diagram", "titleAr": "شكل الانتشار",
+      "body": "شكل الانتشار (Scatter diagram) بيوضح العلاقة / الارتباط بين متغيرين كميين: متغير على المحور الرأسي والآخر على الأفقي (مثلًا الطول والوزن، أو الوزن والعمر). مناسب للمتغيرات المتصلة.",
+      "points": ["Correlation between two quantitative variables","محور رأسي + محور أفقي (متغيران)","أمثلة: height vs weight, weight vs age"],
+      "tip": "متغيرين = Scatter."
+    },
+    {
+      "id": "chart-chooser", "group": "presentation", "title": "Which chart for which data?", "titleAr": "أي رسم لأي بيانات؟",
+      "body": "جدول سريع: بيانات نوعية ← Bar chart (للمقارنة) أو Pie chart (أجزاء من كل). كمي متصل لمتغير واحد ← Histogram (أو Frequency polygon / Box plot). متغير مقابل الزمن ← Line chart. متغيران كميان (علاقة) ← Scatter diagram. توزيع جغرافي ← Map presentation.",
+      "points": ["Qualitative → Bar / Pie","Continuous (one variable) → Histogram","Over time → Line","Two quantitative variables → Scatter","Geographic → Map"],
+      "tip": "اسأل: كام متغير؟ نوعه إيه؟ فيه زمن؟"
+    },
+    {
+      "id": "choose-test", "group": "tests", "title": "Choosing the statistical test", "titleAr": "اختيار الاختبار الإحصائي",
+      "body": "للمقارنة بين مجموعتين بخصوص متغير نوعي (Qualitative) ← مربع كاي (Chi-square). متغير كمي بتوزيع طبيعي ← اختبار ت (T-test). متغير كمي بدون توزيع طبيعي (أو ترتيبي) ← مان ويتني (Mann-Whitney). والارتباط بين متغيرين كميين ← بيرسون (Pearson) لو البيانات طبيعية، وسبيرمان للرتب (Spearman) لو مش طبيعية.",
+      "points": ["Qualitative → Chi-square","Quantitative + normal → T-test","Quantitative + not normal → Mann-Whitney","Correlation (normal) → Pearson","Correlation (not normal) → Spearman"],
+      "tip": "كاي للفئات، ت للأرقام الطبيعية، مان ويتني للأرقام غير الطبيعية.",
+      "trap": "عكس الاختبار مع نوع المتغير: «Chi-square for quantitative» غلط، و«t-test for qualitative» غلط، و«Pearson for not normal» غلط."
+    },
+    {
+      "id": "screening-gold", "group": "tests", "title": "Screening tests and the gold standard", "titleAr": "اختبارات الفحص والمعيار الذهبي",
+      "body": "اختبارات الفحص (Screening tests) بتكشف الأمراض مبكرًا قبل ظهور الأعراض، ولازم تكون بسيطة وسريعة وصادقة وثابتة (Valid & reliable)، وممكن يعملها المسعفون (Paramedics) وغيرهم من العاملين الصحيين المدرَّبين. المعيار الذهبي (Gold standard) هو الاختبار اللي بيعطي التشخيص القاطع للمرض، وفائدة اختبار الفحص الجديد بتتحدد بمقارنته بالمعيار الذهبي.",
+      "points": ["Screening: early detection, simple and quick","Gold standard: definitive diagnosis","Screening test usefulness = comparison with the gold standard","Paramedics can perform screening tests"],
+      "tip": "Screening = «غربال» للكشف المبكر، Gold = الحكم النهائي.",
+      "trap": "«Gold standard tests help in early detection» غلط — ده دور الـ Screening."
+    },
+    {
+      "id": "rate-ratio-prop", "group": "vital", "title": "Rate, ratio, proportion", "titleAr": "المعدل والنسبة والتناسب",
+      "body": "المعدل (Rate) = علاقة الجزء بالكل مضروبة في معامل (100 أو 1000 أو 100,000) في وقت معين. النسبة (Ratio) = علاقة جزء بجزء آخر (مثل نسبة الذكور إلى الإناث male:female). والتناسب (Proportion) = علاقة الجزء بالكل (جزء ÷ الكل)، وأحيانًا يُعبَّر عنه كنسبة مئوية.",
+      "points": ["Rate = part / whole × (100, 1000, 100,000) at a certain time","Ratio = part : another part","Proportion = part ÷ whole","الإناث المتعلمات كنسبة مئوية من إجمالي الإناث في قرية ← Proportion"],
+      "tip": "Ratio = «جزء : جزء»، Proportion = «جزء ÷ الكل».",
+      "trap": "عكس التعريفات في صح/غلط: «Rate = part to another part» غلط، و«Proportion = part a ÷ part b» غلط."
+    },
+    {
+      "id": "vital-def-midyear", "group": "vital", "title": "Vital statistics and mid-year population", "titleAr": "الإحصاءات الحيوية وعدد السكان منتصف العام",
+      "body": "الإحصاءات الحيوية (Vital statistics) فرع من الإحصاء الطبي مهتم بقياس الحالة الصحية للمجتمع من خلال تسجيل وعرض الأحداث الحيوية (مواليد، وفيات...). وعدد السكان في منتصف العام (Mid-year population) هو متوسط عدد السكان في السنة، ويمثل تعداد السكان في 1 يوليو من تلك السنة، وهو المقام في كثير من المعدلات.",
+      "points": ["Vital statistics: measuring community health status through registration of vital events","Mid-year population = the population count on 1st July","أهم غرض للإحصاءات الحيوية: تقييم صحة المجتمع"],
+      "tip": "منتصف العام = 1 يوليو.",
+      "trap": "«January 1st» غلط."
+    },
+    {
+      "id": "incidence-prevalence", "group": "vital", "title": "Incidence vs prevalence", "titleAr": "معدل الحدوث ومعدل الانتشار",
+      "body": "معدل الحدوث (Incidence) = عدد الحالات الجديدة فقط لكل 1000 من السكان المعرّضين للخطر خلال فترة زمنية ومنطقة معينة. معدل الانتشار (Prevalence) = إجمالي الحالات الموجودة (الجديدة والقديمة) في مجتمع في وقت أو سنة معينة. والانتشار يعتمد على الحدوث ومدة المرض.",
+      "points": ["Incidence = new cases only (per 1000 at risk)","Prevalence = new + old cases","Prevalence depends on incidence and disease duration","الاتنين مؤشرات مراضة (Morbidity) مش وفيات","في البنك مكتوب «per 100» في مكان و«per 1000» في مكان — المصطلح هو المهم"],
+      "tip": "Incidence ≈ «Incident» = حادث جديد.",
+      "trap": "عكس التعريفين شائع: «Prevalence = new cases per 1000 at risk» غلط (ده Incidence)."
+    },
+    {
+      "id": "mortality-rates", "group": "vital", "title": "Mortality rates", "titleAr": "معدلات الوفيات",
+      "body": "معدل الوفيات الخام (Crude death rate) = إجمالي الوفيات في سنة ومنطقة ÷ السكان في منتصف العام × 1000، وهو معدل «خام» لا يراعي التركيب العمري ويستخدم إجمالي السكان. ومعدل الوفيات النوعي بالعمر (Age-specific) أو بالسبب (Cause-specific) بيركز على فئة أو سبب معين. ومعدل الوفيات النسبي (Proportionate) = وفيات مرض معين ÷ إجمالي الوفيات × 100.",
+      "points": ["Crude death rate = total deaths ÷ mid-year population × 1000","Proportionate death rate = deaths from a disease ÷ total deaths × 100","Cause-specific mortality = deaths from a specific disease per 100,000 population","مؤشرات الوفيات: crude, age-specific, cause-specific, proportionate, case fatality","الخام لا يشمل الوفيات النوعية بالعمر"],
+      "tip": "الخام = للكل، النوعي = لفئة أو سبب."
+    },
+    {
+      "id": "cfr", "group": "vital", "title": "Case fatality rate", "titleAr": "معدل الوفاة بين المصابين (Case Fatality)",
+      "body": "معدل الوفاة بين المصابين (CFR) = وفيات مرض معين ÷ عدد حالات نفس المرض × 100، وبيقيس شدة المرض (Severity). أما معدل الوفيات النسبي فبيقارن وفيات المرض بإجمالي الوفيات وبيقيس مساهمة المرض في الوفيات.",
+      "points": ["CFR = deaths from a disease ÷ cases of the disease × 100","CFR يقيس severity","Proportionate death rate يقيس contribution to overall mortality","المقام في CFR = cases، وفي Proportionate = total deaths"],
+      "tip": "CFR: المقام «حالات»، Proportionate: المقام «كل الوفيات».",
+      "trap": "«CFR measures the contribution of a disease to overall mortality» غلط."
+    },
+    {
+      "id": "fertility-rates", "group": "vital", "title": "Fertility rates", "titleAr": "معدلات الخصوبة",
+      "body": "معدل المواليد الخام (CBR) = المواليد الأحياء ÷ السكان في منتصف العام × 1000 — خام لأن المقام يشمل الرجال والأطفال والمسنين. معدل الخصوبة العام (GFR) = المواليد الأحياء ÷ عدد النساء في عمر 15–49 × 1000، ولا يراعي الحالة الزوجية. ومعدل الخصوبة النوعي بالعمر (ASFR) يخص فئة عمرية محددة. ومعدل الخصوبة الكلي (TFR) = متوسط عدد الأطفال اللي هتنجبهم المرأة في حياتها، ومفيد في المقارنات الدولية.",
+      "points": ["CBR = live births / mid-year population × 1000","GFR = live births / women 15–49 × 1000 (no marital status)","ASFR = women in specific age intervals","TFR = average number of children per woman in her lifetime (international comparisons)","Fertility indicators: CBR, GFR, Fecundity, ASFR, TFR","المعدلات الخام لا تراعي التركيب السكاني"],
+      "tip": "GFR أدق من CBR لأن مقامه النساء في سن الإنجاب.",
+      "trap": "ص16 سؤال 11 في البنك مظلل «النساء المتزوجات» وده غلط — الصح كل النساء 15–49."
+    },
+    {
+      "id": "infant-maternal", "group": "vital", "title": "Neonatal, infant, perinatal and maternal mortality", "titleAr": "وفيات الأطفال والأمهات",
+      "body": "حديثو الولادة (Neonatal): أول 28 يومًا. ما بعد الوليد (Post-neonatal): من 28 يومًا إلى 12 شهرًا. وفيات الرضع (IMR): وفيات السنة الأولى لكل 1000 مولود حي. وفيات ما حول الولادة (Perinatal): ولادات الأجنة الميتة + الوفيات في أول 7 أيام. ووفيات الأطفال دون الخامسة (Under-5). ونسبة وفيات الأمهات (MMR) لكل 100,000 مولود حي. ومعدل المواليد الموتى (Stillbirth rate) لكل 1000 ولادة.",
+      "points": ["Neonatal: first 28 days","Post-neonatal: 28 days – 12 months","IMR: deaths in the first year per 1000 live births","Perinatal: stillbirths + deaths in the first 7 days","Maternal mortality ratio: per 100,000 live births","Stillbirth rate: per 1000 births"],
+      "tip": "7 أيام = Perinatal، 28 يوم = Neonatal، سنة = Infant."
+    },
+    {
+      "id": "indicator-families", "group": "vital", "title": "Morbidity, mortality and fertility indicators", "titleAr": "عائلات المؤشرات: مراضة ووفيات وخصوبة",
+      "body": "مؤشرات المراضة (Morbidity): معدل الحدوث ومعدل الانتشار. مؤشرات الوفيات (Mortality): معدل الوفيات الخام، والنوعي بالعمر، والنوعي بالسبب، والنسبي، ومعدل الوفاة بين المصابين. مؤشرات الخصوبة (Fertility): معدل المواليد الخام، والعام (GFR)، ومعدل الخصب (Fecundity)، والنوعي بالعمر (ASFR)، والكلي (TFR). وأسئلة صح/غلط بتخلط القوايم دي ببعض.",
+      "points": ["Morbidity = Incidence, Prevalence","Mortality = Crude death, Age-specific death, Cause-specific, Proportionate, Case fatality","Fertility = CBR, GFR, Fecundity, ASFR, TFR"],
+      "tip": "ثلاث قوايم: مراضة (حدوث / انتشار) – وفيات – خصوبة.",
+      "trap": "«Mortality indicators: incidence, prevalence» غلط، و«Morbidity indicators: crude death rate...» غلط، و«Fertility indicators: incidence, prevalence» غلط."
+    },
+    {
+      "id": "hospital-uses", "group": "hospital", "title": "Uses of hospital statistics", "titleAr": "استخدامات إحصاءات المستشفى",
+      "body": "إحصاءات المستشفى بتُستخدم لتقييم جودة الرعاية الصحية وكفاءتها، وللتخطيط، ولتوزيع الموارد على المناطق المختلفة. ومن الإحصاءات المهمة: الدخول اليومي، وإجمالي الدخول خلال فترة، والخروج اليومي. وكلما قصرت مدة الإقامة قلّت التكلفة لكل حالة خروج. والقرار بيطلع من المعلومات (Information).",
+      "points": ["Evaluate the quality of health care","Planning of health care","Allocation of resources in different areas","Admission and discharge statistics: daily admission, total admission over a period, daily discharge","Shorter length of stay ⇒ lower cost per discharge"],
+      "tip": "جودة + تخطيط + توزيع موارد = كل ما سبق."
+    },
+    {
+      "id": "alos-turnover", "group": "hospital", "title": "ALOS, bed turnover and bed occupancy", "titleAr": "متوسط مدة الإقامة ومعدل دوران السرير والإشغال",
+      "body": "متوسط مدة الإقامة (ALOS) = أيام السرير المستخدمة (bed-days) ÷ عدد حالات الخروج، يعني عدد الأيام اللي قضاها المريض في المستشفى. معدل دوران السرير (Bed turnover rate) = عدد حالات الخروج خلال فترة ÷ متوسط عدد الأسرّة المتاحة، يعني عدد المرضى اللي «مرّوا» على كل سرير، وبيوضح كفاءة استخدام الأسرّة. ومعدل إشغال الأسرّة (Bed occupancy) بيقيس نسبة استخدام الأسرّة؛ ولو زاد عن 100% يبقى المستشفى محتاج أسرّة إضافية.",
+      "points": ["ALOS = average number of days an inpatient stays (bed-days ÷ discharges)","Bed turnover rate = number of discharges ÷ available beds (patients passing through each bed)","Bed turnover indicates how efficiently beds are used","Bed occupancy > 100% ⇒ extra beds have to be provided","ALOS مقياس جيد لكفاءة استخدام الأسرّة (حسب البنك)"],
+      "tip": "Length of stay = «أيام»، Turnover = «مرضى / مرات».",
+      "trap": "الخلط بين تعريف ALOS وتعريف Bed turnover أشهر فخ في الامتحان: «Bed turnover = average number of days...» غلط."
+    },
+    {
+      "id": "hospital-infection-death", "group": "hospital", "title": "Hospital infection and death rates", "titleAr": "معدلات العدوى والوفيات في المستشفى",
+      "body": "معدل العدوى بالمستشفى (Hospital infection rate) = عدد حالات العدوى ÷ إجمالي حالات الخروج × 100، ويشمل العدوى بعد الجراحة وغيرها (مش بس بعد الجراحة). ومعدل العدوى بعد الجراحة (Postoperative infection rate) = عدد حالات العدوى ÷ عدد العمليات × 100. ومعدل الوفيات بعد الجراحة (Postoperative death rate) بيحسب الوفيات خلال 10 أيام من الجراحة ÷ إجمالي العمليات × 100. ومعدل الوفاة (Death rate) بيشمل الوفيات في المستشفى والوفيات الجراحية.",
+      "points": ["Hospital infection rate = infections ÷ total discharges × 100","Postoperative infection rate = infections ÷ number of surgeries × 100","Postoperative death rate: deaths within 10 days of surgery ÷ total operations × 100","Death rate includes the hospital death rate and the surgical death rates","Hospital-acquired infections: hospital infection rate + postoperative infection rate"],
+      "tip": "عدوى المستشفى: المقام «حالات الخروج»، بعد الجراحة: المقام «العمليات»."
+    }
+  ]
+}

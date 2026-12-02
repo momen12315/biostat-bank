@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "bank": {
+    "title": "Biostatistics & Vital Statistics Question Bank (Nursing Technician - Health Technical Institutes)",
+    "titleAr": "بنك أسئلة الإحصاء الحيوي والإحصاءات الحيوية (فني التمريض - المعاهد الفنية الصحية)"
+  },
+  "groups": [
+    { "id": "A", "title": "Part A - Fill in the blanks & match", "titleAr": "الجزء أ - أكمل ووصّل" },
+    { "id": "B", "title": "Part B - Multiple choice with model answers (Parts 1-8)", "titleAr": "الجزء ب - اختيار من متعدد بنموذج إجابة (الأجزاء 1-8)" },
+    { "id": "C", "title": "Part C - True / False", "titleAr": "الجزء ج - صح / غلط" },
+    { "id": "D", "title": "Part D - Match, complete & define", "titleAr": "الجزء د - وصّل وأكمل وعرّف" },
+    { "id": "E", "title": "Part E - Vital statistics & hospital rates", "titleAr": "الجزء هـ - الإحصاءات الحيوية ومعدلات المستشفى" },
+    { "id": "F", "title": "Part F - Past exams with model answers", "titleAr": "الجزء و - امتحانات سابقة بنماذج الإجابة" },
+    { "id": "G", "title": "Part G - Practice sheets", "titleAr": "الجزء ز - شيتات تدريب" }
+  ],
+  "lessons": [
+    { "id": "fill-blanks", "group": "A", "title": "Fill in the blanks (1-53)", "titleAr": "أكمل الفراغات (1-53)", "pages": "1-2", "file": "lessons/01-fill-blanks.json" },
+    { "id": "match-tests-variables", "group": "A", "title": "Match: statistical tests & variable types", "titleAr": "وصّل: الاختبارات الإحصائية وأنواع المتغيرات", "pages": "2", "file": "lessons/02-match-tests-variables.json" },
+    { "id": "mcq-1-hospital", "group": "B", "title": "MCQ Part 1 - Hospital statistics & basic concepts", "titleAr": "MCQ جزء 1 - إحصاءات المستشفى ومفاهيم أساسية", "pages": "2-3", "file": "lessons/03-mcq-1-hospital.json" },
+    { "id": "mcq-2-variables", "group": "B", "title": "MCQ Part 2 - Types of variables and data", "titleAr": "MCQ جزء 2 - أنواع المتغيرات والبيانات", "pages": "3-4", "file": "lessons/04-mcq-2-variables.json" },
+    { "id": "mcq-3-central", "group": "B", "title": "MCQ Part 3 - Mean, median, mode & range", "titleAr": "MCQ جزء 3 - المتوسط والوسيط والمنوال والمدى", "pages": "4-5", "file": "lessons/05-mcq-3-central.json" },
+    { "id": "mcq-4-distribution", "group": "B", "title": "MCQ Part 4 - Statistical distributions & standard deviation", "titleAr": "MCQ جزء 4 - التوزيعات الإحصائية والانحراف المعياري", "pages": "5", "file": "lessons/06-mcq-4-distribution.json" },
+    { "id": "mcq-5-graphs", "group": "B", "title": "MCQ Part 5 - Graphical presentation of data & tables", "titleAr": "MCQ جزء 5 - العرض البياني للبيانات والجداول", "pages": "5-6", "file": "lessons/07-mcq-5-graphs.json" },
+    { "id": "mcq-6-definitions", "group": "B", "title": "MCQ Part 6 - Statistics: definitions & basic concepts", "titleAr": "MCQ جزء 6 - الإحصاء: تعريفات ومفاهيم أساسية", "pages": "6-7", "file": "lessons/08-mcq-6-definitions.json" },
+    { "id": "mcq-7-numerical", "group": "B", "title": "MCQ Part 7 - Additional numerical questions", "titleAr": "MCQ جزء 7 - أسئلة حسابية إضافية", "pages": "7", "file": "lessons/09-mcq-7-numerical.json" },
+    { "id": "mcq-8-applications", "group": "B", "title": "MCQ Part 8 - Additional concepts & applications", "titleAr": "MCQ جزء 8 - مفاهيم وتطبيقات إضافية", "pages": "8", "file": "lessons/10-mcq-8-applications.json" },
+    { "id": "worked-example", "group": "B", "title": "Worked example - mean, median & SD of 5, 10, 10, 15, 20", "titleAr": "مثال محلول - المتوسط والوسيط والانحراف المعياري", "pages": "8-9", "file": "lessons/11-worked-example.json" },
+    { "id": "tf-01-19", "group": "C", "title": "True / False 1-19", "titleAr": "صح / غلط 1-19", "pages": "9", "file": "lessons/12-tf-01-19.json" },
+    { "id": "tf-20-51", "group": "C", "title": "True / False 20-51", "titleAr": "صح / غلط 20-51", "pages": "10", "file": "lessons/13-tf-20-51.json" },
+    { "id": "tf-52-91", "group": "C", "title": "True / False 52-91", "titleAr": "صح / غلط 52-91", "pages": "11", "file": "lessons/14-tf-52-91.json" },
+    { "id": "tf-92-127", "group": "C", "title": "True / False 92-127", "titleAr": "صح / غلط 92-127", "pages": "12", "file": "lessons/15-tf-92-127.json" },
+    { "id": "match-1-2", "group": "D", "title": "Match (1) & (2)", "titleAr": "وصّل (1) و(2)", "pages": "13", "file": "lessons/16-match-1-2.json" },
+    { "id": "complete", "group": "D", "title": "Complete the following (1-18)", "titleAr": "أكمل التالي (1-18)", "pages": "13-14", "file": "lessons/17-complete.json" },
+    { "id": "define", "group": "D", "title": "Define the following (1-12)", "titleAr": "عرّف التالي (1-12)", "pages": "15", "file": "lessons/18-define.json" },
+    { "id": "vital-mcq", "group": "E", "title": "Vital statistics MCQs (1-15)", "titleAr": "الإحصاءات الحيوية: MCQ (1-15)", "pages": "16-17", "file": "lessons/19-vital-mcq.json" },
+    { "id": "vital-tf", "group": "E", "title": "Vital statistics True / False (1-15)", "titleAr": "الإحصاءات الحيوية: صح / غلط (1-15)", "pages": "17", "file": "lessons/20-vital-tf.json" },
+    { "id": "vital-fill", "group": "E", "title": "Vital statistics: fill in the blanks (1-15)", "titleAr": "الإحصاءات الحيوية: أكمل (1-15)", "pages": "17-18", "file": "lessons/21-vital-fill.json" },
+    { "id": "vital-match", "group": "E", "title": "Vital statistics: match Column A & Column B", "titleAr": "الإحصاءات الحيوية: وصّل العمود (أ) بالعمود (ب)", "pages": "18", "file": "lessons/22-vital-match.json" },
+    { "id": "exam-2023", "group": "F", "title": "Exam 2023 + model answer", "titleAr": "امتحان 2023 + نموذج الإجابة", "pages": "19-22", "file": "lessons/23-exam-2023.json" },
+    { "id": "exam-2024", "group": "F", "title": "Exam 2024 + model answer", "titleAr": "امتحان 2024 + نموذج الإجابة", "pages": "23-26", "file": "lessons/24-exam-2024.json" },
+    { "id": "exam-2025", "group": "F", "title": "Exam 2025 + model answer", "titleAr": "امتحان 2025 + نموذج الإجابة", "pages": "27-31", "file": "lessons/25-exam-2025.json" },
+    { "id": "exam-2026", "group": "F", "title": "Exam 2026 + model answer", "titleAr": "امتحان 2026 + نموذج الإجابة", "pages": "32-37", "file": "lessons/26-exam-2026.json" },
+    { "id": "sheet-1", "group": "G", "title": "Sheet 1 (no printed key - answers added)", "titleAr": "شيت 1 (بدون مفتاح مطبوع - الإجابات مضافة)", "pages": "38-39", "file": "lessons/27-sheet-1.json" }
+  ]
+}

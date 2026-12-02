@@ -1,0 +1,7 @@
+{
+  "id": "match-tests-variables",
+  "items": [
+    {"n":"M1","p":2,"t":"match","q":"Match each situation with the suitable statistical test (T-test - Pearson correlation - Mann Whitney test - Chi square test).","pairs":[["Qualitative variable","Chi-square test"],["Quantitative variable, data normally distributed","T-test"],["Quantitative variable, data not normally distributed","Mann-Whitney test"],["Correlation between two quantitative variables","Pearson correlation"]],"ar":{"q":"وصّل كل حالة بالاختبار الإحصائي المناسب (اختبار ت - ارتباط بيرسون - اختبار مان ويتني - اختبار مربع كاي).","pairs":[["متغير نوعي","اختبار مربع كاي"],["متغير كمي والبيانات ذات توزيع طبيعي","اختبار ت"],["متغير كمي والبيانات ليست ذات توزيع طبيعي","اختبار مان ويتني"],["الارتباط بين متغيرين كميين","ارتباط بيرسون"]]},"c":["choose-test"]},
+    {"n":"M2","p":2,"t":"match","q":"Match each description with the variable (severity of a disease - Age - Sex - Pulse).","pairs":[["Qualitative nominal variable","Sex"],["Metric (quantitative) continuous variable","Age"],["Qualitative ordinal variable","Severity of a disease"],["Metric (quantitative) discrete variable","Pulse"]],"ar":{"q":"وصّل كل وصف بالمتغير المناسب (شدة المرض - العمر - الجنس - النبض).","pairs":[["متغير نوعي اسمي","الجنس"],["متغير كمي (قياسي) متصل","العمر"],["متغير نوعي ترتيبي","شدة المرض"],["متغير كمي (قياسي) متقطع","النبض"]]},"c":["var-classification","var-nominal-ordinal","var-discrete-continuous"]}
+  ]
+}
