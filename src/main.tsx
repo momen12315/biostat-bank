@@ -8,6 +8,7 @@ import { QuizSetup } from './pages/QuizSetup';
 import { QuizRun } from './pages/QuizRun';
 import { QuizResult, Review } from './pages/Review';
 import { Calculator, Glossary, Settings } from './pages/Tools';
+import { Corrections } from './pages/Corrections';
 import { NotesPage } from './pages/Notes';
 import { Provider } from './store/context';
 import './fonts.css';
@@ -39,6 +40,7 @@ function App() {
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/notes" element={<NotesPage />} />
           <Route path="/calculator" element={<Calculator />} />
+          <Route path="/corrections" element={<Corrections />} />
           <Route path="/settings" element={<Settings />} />
           <Route
             path="*"

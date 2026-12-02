@@ -18,6 +18,7 @@ const pages: Page[] = [
   { path: '/review', label: 'المراجعة', icon: 'history' },
   { path: '/glossary', label: 'المصطلحات', icon: 'glossary', hint: 'المصطلحات بالعربي والإنجليزي' },
   { path: '/calculator', label: 'الآلة الحاسبة', icon: 'calculator', hint: 'المتوسط والانحراف المعياري مع خطوات الحل' },
+  { path: '/corrections', label: 'تصحيحات البنك', icon: 'notes', hint: 'الأسئلة اللي اتصحّحت أو اتراجعت' },
   { path: '/settings', label: 'الإعدادات', icon: 'settings', hint: 'اللغة والمظهر وحفظ التقدم' },
 ];
 const phonePaths = new Set(['/', '/study', '/quiz', '/review']);
